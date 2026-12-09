@@ -1,6 +1,6 @@
 // Offline-Speicher (wie bei der Webshooter-Seite).
 // Seite: zuerst Netz (immer aktuell), ohne Netz aus dem Speicher.
-const C = 'physik-v2';
+const C = 'physik-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -11,7 +11,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== C) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('physik-') && k !== C) await caches.delete(k);
     await self.clients.claim();
   })());
 });
